@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TikTok HD Downloader logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9d5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b1020"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/>
+  <path d="M25 13.5v21.2a1 1 0 0 0 1.5.86l17-10.6a1 1 0 0 0 0-1.7L26.5 12.64a1 1 0 0 0-1.5.86z" fill="url(#a)" opacity=".28" transform="translate(-2 -1)"/>
+  <path d="M32 14v21m0 0-8-8m8 8 8-8" fill="none" stroke="url(#a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 44v3a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4v-3" fill="none" stroke="url(#a)" stroke-width="5" stroke-linecap="round"/>
+</svg>

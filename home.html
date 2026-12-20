@@ -1,0 +1,128 @@
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="badge fade-up" data-i18n="hero.badge">Free • No sign-up • Private</span>
+        <h1 class="fade-up d1" data-i18n="hero.title">Download your own TikTok videos in <span class="grad">HD</span></h1>
+        <p class="lead fade-up d2" data-i18n="hero.sub">Paste the link of a video you made, or one you have permission to save. We show the video info and give you the best quality the source provides.</p>
+
+        <form id="dl-form" class="tool card fade-up d3" novalidate>
+          <label class="label" for="url" data-i18n="tool.label">TikTok video link</label>
+          <div class="input-row">
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   placeholder="https://www.tiktok.com/@username/video/1234567890" data-i18n-placeholder="tool.placeholder" required>
+            <button type="button" id="paste-btn" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1zM8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"/></svg>
+              <span data-i18n="tool.paste">Paste link</span>
+            </button>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="rights" required>
+            <span class="box" aria-hidden="true"></span>
+            <span data-i18n="tool.rights">I confirm this video is mine, or I have the creator's permission to download it.</span>
+          </label>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+            <span data-i18n="tool.submit">Get video</span>
+          </button>
+          <p class="hint small muted" data-i18n="tool.hint">Works with links like tiktok.com/@name/video/… and short links such as vm.tiktok.com/… Private videos cannot be fetched.</p>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <section id="result" class="result card" hidden aria-live="polite">
+          <div class="result-grid">
+            <div class="preview">
+              <div class="preview-frame" id="preview"></div>
+            </div>
+            <div class="info">
+              <h2 class="info-title" id="v-title"></h2>
+              <dl class="meta">
+                <div><dt data-i18n="res.author">Creator</dt><dd><a id="v-author" href="#" target="_blank" rel="noopener noreferrer"></a></dd></div>
+                <div><dt data-i18n="res.id">Video ID</dt><dd id="v-id"></dd></div>
+                <div><dt data-i18n="res.source">Source</dt><dd><a id="v-page" href="#" target="_blank" rel="noopener noreferrer" data-i18n="res.open">Open on TikTok</a></dd></div>
+                <div><dt data-i18n="res.quality">Available quality</dt><dd id="v-quality"></dd></div>
+              </dl>
+              <div id="dl-box" class="dl-box"></div>
+              <p class="small muted mt" data-i18n="dl.attribution">The creator's username is kept in the file name. Please credit the creator if you share the video.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="feat.title">Built to be fast, honest and respectful</h2>
+        <div class="grid-4">
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7.500 15v-6m0 3h3m0-3v6m3-6h1.500a2.500 2.500 0 0 1 0 6H13.500z"/></svg></div>
+            <h3 data-i18n="feat.1.t">HD when available</h3>
+            <p class="muted" data-i18n="feat.1.d">If the source offers an HD file you get an HD button. If it does not, we tell you instead of pretending.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.500 3.200 7.700 8 9 4.800-1.300 8-4.500 8-9V6zM9 12l2 2 4-4"/></svg></div>
+            <h3 data-i18n="feat.2.t">Private by design</h3>
+            <p class="muted" data-i18n="feat.2.d">No account and no tracking cookies. We do not keep the links you paste.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.400-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z"/></svg></div>
+            <h3 data-i18n="feat.3.t">Creators come first</h3>
+            <p class="muted" data-i18n="feat.3.d">Only for your own videos or with permission. We never hide the creator's name or tamper with logos.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2"/></svg></div>
+            <h3 data-i18n="feat.4.t">English and Urdu</h3>
+            <p class="muted" data-i18n="feat.4.d">Switch language any time. The layout flips to right-to-left for Urdu. Works on phones and desktops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="steps.title">How it works</h2>
+        <ol class="steps">
+          <li class="card"><span class="num">1</span><h3 data-i18n="steps.1.t">Copy the link</h3><p class="muted" data-i18n="steps.1.d">In TikTok tap Share, then Copy link.</p></li>
+          <li class="card"><span class="num">2</span><h3 data-i18n="steps.2.t">Paste and confirm</h3><p class="muted" data-i18n="steps.2.d">Paste it above and confirm that you have the right to download the video.</p></li>
+          <li class="card"><span class="num">3</span><h3 data-i18n="steps.3.t">Download</h3><p class="muted" data-i18n="steps.3.d">Choose HD or standard quality when they are offered and save the file.</p></li>
+        </ol>
+        <p class="center mt"><a class="btn btn-ghost" href="/how-to-use" data-i18n="steps.more">Read the full guide</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2>
+        <details class="faq card">
+          <summary data-i18n="faq.1.q">Can I download any TikTok video?</summary>
+          <p class="muted" data-i18n="faq.1.a">No. This tool is only for videos you own or have permission to download. Many creators disable downloads, and some videos are private. We do not bypass those settings.</p>
+        </details>
+        <details class="faq card">
+          <summary data-i18n="faq.2.q">Why do I see the video but no download button?</summary>
+          <p class="muted" data-i18n="faq.2.a">The preview and info come from TikTok's public oEmbed service. A file is offered only when a lawful download source is connected and returns one. If not, we say so. For your own videos you can use Save video inside the TikTok app.</p>
+        </details>
+        <details class="faq card">
+          <summary data-i18n="faq.3.q">Is the HD option always available?</summary>
+          <p class="muted" data-i18n="faq.3.a">Only when the original source provides an HD file. We never upscale a video and call it HD.</p>
+        </details>
+        <details class="faq card">
+          <summary data-i18n="faq.4.q">Do you store my links or videos?</summary>
+          <p class="muted" data-i18n="faq.4.a">No. Links are used to answer your request and are not saved. Videos are streamed to you and are not stored on our server. See the Privacy Policy for details.</p>
+        </details>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TikTok HD Downloader",
+      "url": "{{SITE}}/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "ur"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Download TikTok videos you own or have permission to download."
+    }
+    </script>

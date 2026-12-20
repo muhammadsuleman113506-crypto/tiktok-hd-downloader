@@ -1,0 +1,22 @@
+# Render.com blueprint (free web service). Optional: you can also fill the form by hand.
+services:
+  - type: web
+    name: tiktok-hd-downloader
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: SITE_URL
+        sync: false        # set to your https://....onrender.com address after the first deploy
+      - key: CONTACT_WEBHOOK_URL
+        sync: false        # optional but recommended (free disks are wiped on restart)

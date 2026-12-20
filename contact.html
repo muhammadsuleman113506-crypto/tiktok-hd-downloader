@@ -1,0 +1,32 @@
+    <section class="page-hero">
+      <div class="container narrow">
+        <h1 data-i18n="contact.title">Contact us</h1>
+        <p class="lead" data-i18n="contact.intro">Questions, feedback, or a content removal request? Send us a message and we will reply by email.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container narrow">
+        <form id="contact-form" class="card form" novalidate>
+          <div class="field">
+            <label class="label" for="c-name" data-i18n="contact.name">Your name</label>
+            <input id="c-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="label" for="c-email" data-i18n="contact.emailLabel">Your email</label>
+            <input id="c-email" name="email" type="email" maxlength="200" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="label" for="c-message" data-i18n="contact.message">Message</label>
+            <textarea id="c-message" name="message" rows="6" minlength="10" maxlength="2000" required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <button type="submit" id="c-submit" class="btn btn-primary btn-lg"><span data-i18n="contact.send">Send message</span></button>
+          <div id="c-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+        {{CONTACT_BLOCK}}
+        <p class="muted small mt" data-i18n="contact.removal">Content owners: to ask for removal of anything related to your content, include the video link and proof that you are the owner.</p>
+      </div>
+    </section>
